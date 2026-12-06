@@ -20,7 +20,11 @@ class Encomenda(models.Model):
         related_name="encomendas"
     )
     data_retirada = models.DateTimeField("Data de retirada")
-    status
+    status = models.CharField(
+        max_length = 20, 
+        choices = StatusEncomenda.choices,
+        default = StatusEncomenda.RECEBIDA
+    )
 
     
 class ItemEncomenda(models.Model):

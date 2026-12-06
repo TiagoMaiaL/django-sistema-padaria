@@ -8,6 +8,9 @@ class Usuario(models.Model):
     telefone = models.CharField(unique = True, max_length = 20)
 
 class Produto(models.Model):
+    def __str__(self):
+        return f"{self.nome}, preço: {self.preco}, estoque: {self.quantidade}"
+
     nome = models.CharField(max_length = 120)
     quantidade = models.PositiveIntegerField()
     preco = models.DecimalField(
@@ -22,6 +25,9 @@ class StatusEncomenda(models.TextChoices):
     RETIRADA = "retirada", "Retirada"
 
 class Encomenda(models.Model):
+    def __str__(self):
+        return f"{self.usuario.nome}, Data de retirada: {self.data_retirada}, status: {self.status}"
+
     usuario = models.ForeignKey(
         Usuario,
         on_delete=models.PROTECT,
@@ -33,11 +39,18 @@ class Encomenda(models.Model):
         choices = StatusEncomenda.choices,
         default = StatusEncomenda.RECEBIDA
     )
-
     
 class ItemEncomenda(models.Model):
+    def __str__(self):
+        return f"{self.encomenda}. Produto: {self.produto}, quantidade: {self.quantidade}"
+
     encomenda = models.ForeignKey(
         Encomenda,
+        on_delete=models.PROTECT,
+        related_name="ItemEncomenda"
+    )
+    produto = models.ForeignKey(
+        Produto,
         on_delete=models.PROTECT,
         related_name="ItemEncomenda"
     )

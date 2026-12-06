@@ -1,4 +1,6 @@
 from django.db import models
+from django.core.validators import MinValueValidator
+from decimal import Decimal
 
 class Usuario(models.Model):
     nome = models.CharField(max_length = 120)
@@ -8,6 +10,12 @@ class Usuario(models.Model):
 class Produto(models.Model):
     nome = models.CharField(max_length = 120)
     quantidade = models.PositiveIntegerField()
+    preco = models.DecimalField(
+        max_digits = 10,
+        decimal_places = 2,
+        validators = [MinValueValidator(Decimal('0.00'))],
+        default = 0
+    )
 
 class StatusEncomenda(models.TextChoices):
     RECEBIDA = "recebida", "Recebida"

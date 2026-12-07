@@ -1,0 +1,78 @@
+
+{% block title %}Fazer encomenda{% endblock %}
+
+{% block content %}
+<main>
+  <h1>Faça sua encomenda</h1>
+  <p>Escolha os produtos e as quantidades. O pagamento é feito na retirada.</p>
+
+  <form method="post">
+
+    <fieldset>
+      <legend>Seus dados</legend>
+
+      <label for="nome">Nome</label>
+      <input
+        id="nome"
+        type="text"
+        name="nome"
+        maxlength="120"
+        autocomplete="name"
+        required
+      >
+
+      <label for="email">E-mail</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="telefone">Telefone</label>
+      <input
+        id="telefone"
+        type="tel"
+        name="telefone"
+        autocomplete="tel"
+        required
+      >
+    </fieldset>
+
+    <fieldset>
+      <legend>Produtos</legend>
+
+      {% for produto in produtos %}
+        <div>
+          <div>
+            <label for="quantidade-{{ produto.id }}">
+              {{ produto.nome }}
+            </label>
+            <p>R$ {{ produto.preco|floatformat:2 }} por unidade</p>
+          </div>
+
+          <input
+            id="quantidade-{{ produto.id }}"
+            type="number"
+            name="quantidade_{{ produto.id }}"
+            value="0"
+            min="0"
+            step="1"
+            data-preco="{{ produto.preco }}"
+            aria-label="Quantidade de {{ produto.nome }}"
+          >
+        </div>
+      {% empty %}
+        <p>Não há produtos disponíveis para encomenda.</p>
+      {% endfor %}
+    </fieldset>
+
+    <p>
+      Retirada amanhã, das 16h às 18h.
+    </p>
+
+    <button type="submit">Confirmar encomenda</button>
+  </form>
+</main>
+{% endblock %}

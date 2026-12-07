@@ -31,7 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'padaria.apps.PadariaConfig',
+    'padaria',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

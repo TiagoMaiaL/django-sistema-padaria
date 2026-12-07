@@ -1,6 +1,11 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from .models import Produto
 
-# Create your views here.
 def index(request):
-    return HttpResponse("Olá mundo")
+    produtos = Produto.objects.all()
+    return render(
+        request,
+        "padaria/form_encomenda.html",
+        {"produtos": produtos}
+    )

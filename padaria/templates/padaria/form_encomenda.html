@@ -18,8 +18,13 @@
         amanhã. O pagamento é feito na retirada.
       </div>
 
-      <form method="post" class="card shadow-sm">
+      <form method="post" class="card shadow-sm" novalidate>
+        {% csrf_token %}
         <div class="card-body p-4">
+          {% if erros.geral %}
+            <div class="alert alert-danger" role="alert">{{ erros.geral }}</div>
+          {% endif %}
+
           <section aria-labelledby="dados-cliente">
             <h2 class="h4 mb-3" id="dados-cliente">Seus dados</h2>
 
@@ -32,8 +37,10 @@
                 class="form-control"
                 maxlength="120"
                 autocomplete="name"
+                value="{{ valores.nome|default_if_none:'' }}"
                 required
               >
+              {% if erros.nome %}<div class="invalid-feedback d-block">{{ erros.nome }}</div>{% endif %}
             </div>
 
             <div class="row">
@@ -45,8 +52,10 @@
                   name="email"
                   class="form-control"
                   autocomplete="email"
+                  value="{{ valores.email|default_if_none:'' }}"
                   required
                 >
+                {% if erros.email %}<div class="invalid-feedback d-block">{{ erros.email }}</div>{% endif %}
               </div>
 
               <div class="col-12 col-md-6 mb-3">
@@ -57,8 +66,10 @@
                   name="telefone"
                   class="form-control"
                   autocomplete="tel"
+                  value="{{ valores.telefone|default_if_none:'' }}"
                   required
                 >
+                {% if erros.telefone %}<div class="invalid-feedback d-block">{{ erros.telefone }}</div>{% endif %}
               </div>
             </div>
           </section>
@@ -94,12 +105,13 @@
                           type="number"
                           name="quantidade_{{ produto.id }}"
                           class="form-control"
-                          value="0"
+                          value="{{ produto.valor_quantidade }}"
                           min="0"
                           max="20"
                           step="1"
                           inputmode="numeric"
                         >
+                        {% if produto.erro_quantidade %}<div class="invalid-feedback d-block">{{ produto.erro_quantidade }}</div>{% endif %}
                       </div>
                     </div>
                   </div>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3cd">
+  <title>{% block title %}Pão Dourado{% endblock %}</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body text-body fs-6 lh-base">
+  <header class="bg-body border-bottom">
+    <div class="container d-flex align-items-center gap-3 py-3">
+      <a class="navbar-brand mb-0 fs-2 fw-bold text-dark" href="/padaria/">
+        Pão Dourado
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow-1 py-4 py-md-5">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-top bg-light">
+    <div class="container gap-1 py-3 small text-secondary">
+      <span>Pão Dourado</span>
+    </div>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
+

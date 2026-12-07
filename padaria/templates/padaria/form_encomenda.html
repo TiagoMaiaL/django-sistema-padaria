@@ -1,78 +1,135 @@
-
-{% block title %}Fazer encomenda{% endblock %}
+{% extends "padaria/base.html" %}
+{% load l10n %}
 
 {% block content %}
-<main>
-  <h1>Faça sua encomenda</h1>
-  <p>Escolha os produtos e as quantidades. O pagamento é feito na retirada.</p>
 
-  <form method="post">
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+      <header class="mb-4">
+        <h1 class="display-5 mb-2">Faça sua encomenda</h1>
+        <p class="lead text-secondary mb-0">
+          Informe seus dados e escolha os produtos e as quantidades.
+        </p>
+      </header>
 
-    <fieldset>
-      <legend>Seus dados</legend>
+      <div class="alert alert-info mb-4" role="note">
+        <strong>Retirada no balcão:</strong>
+        amanhã, das 16h às 18h. O pagamento é feito na retirada.
+      </div>
 
-      <label for="nome">Nome</label>
-      <input
-        id="nome"
-        type="text"
-        name="nome"
-        maxlength="120"
-        autocomplete="name"
-        required
-      >
+      <form method="post" class="card shadow-sm">
+        {% csrf_token %}
 
-      <label for="email">E-mail</label>
-      <input
-        id="email"
-        type="email"
-        name="email"
-        autocomplete="email"
-        required
-      >
+        <div class="card-body p-4">
+          <section aria-labelledby="dados-cliente">
+            <h2 class="h4 mb-3" id="dados-cliente">Seus dados</h2>
 
-      <label for="telefone">Telefone</label>
-      <input
-        id="telefone"
-        type="tel"
-        name="telefone"
-        autocomplete="tel"
-        required
-      >
-    </fieldset>
+            <div class="mb-3">
+              <label for="nome" class="form-label">Nome</label>
+              <input
+                id="nome"
+                type="text"
+                name="nome"
+                class="form-control"
+                maxlength="120"
+                autocomplete="name"
+                required
+              >
+            </div>
 
-    <fieldset>
-      <legend>Produtos</legend>
+            <div class="row">
+              <div class="col-12 col-md-6 mb-3">
+                <label for="email" class="form-label">E-mail</label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  autocomplete="email"
+                  required
+                >
+              </div>
 
-      {% for produto in produtos %}
-        <div>
-          <div>
-            <label for="quantidade-{{ produto.id }}">
-              {{ produto.nome }}
-            </label>
-            <p>R$ {{ produto.preco|floatformat:2 }} por unidade</p>
-          </div>
+              <div class="col-12 col-md-6 mb-3">
+                <label for="telefone" class="form-label">Telefone</label>
+                <input
+                  id="telefone"
+                  type="tel"
+                  name="telefone"
+                  class="form-control"
+                  autocomplete="tel"
+                  required
+                >
+              </div>
+            </div>
+          </section>
 
-          <input
-            id="quantidade-{{ produto.id }}"
-            type="number"
-            name="quantidade_{{ produto.id }}"
-            value="0"
-            min="0"
-            step="1"
-            data-preco="{{ produto.preco }}"
-            aria-label="Quantidade de {{ produto.nome }}"
-          >
+          <hr class="my-4">
+
+          <section aria-labelledby="escolha-produtos">
+            <h2 class="h4 mb-3" id="escolha-produtos">Produtos</h2>
+
+            {% if produtos %}
+              <div class="list-group list-group-flush">
+                {% for produto in produtos %}
+                  <div class="list-group-item px-0 py-3">
+                    <div class="row align-items-center g-3">
+                      <div class="col">
+                        <span class="form-label fw-semibold d-block mb-1">
+                          {{ produto.nome }}
+                        </span>
+                        <div class="form-text mt-0">
+                          R$ {{ produto.preco|localize }} por unidade
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-sm-4 col-md-3">
+                        <label
+                          for="quantidade-{{ produto.id }}"
+                          class="form-label small text-secondary"
+                        >
+                          Quantidade
+                        </label>
+                        <input
+                          id="quantidade-{{ produto.id }}"
+                          type="number"
+                          name="quantidade_{{ produto.id }}"
+                          class="form-control"
+                          value="0"
+                          min="0"
+                          max="20"
+                          step="1"
+                          inputmode="numeric"
+                        >
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+
+              <p class="form-text mt-3 mb-0">
+                Informe 0 para os produtos que não deseja encomendar.
+                Escolha pelo menos um produto.
+              </p>
+            {% else %}
+              <div class="alert alert-warning mb-0" role="status">
+                Não há produtos disponíveis para encomenda no momento.
+              </div>
+            {% endif %}
+          </section>
         </div>
-      {% empty %}
-        <p>Não há produtos disponíveis para encomenda.</p>
-      {% endfor %}
-    </fieldset>
 
-    <p>
-      Retirada amanhã, das 16h às 18h.
-    </p>
+        {% if produtos %}
+          <div class="card-footer bg-transparent border-0 px-4 pb-4">
+            <button type="submit" class="btn btn-primary btn-lg">
+              Confirmar encomenda
+            </button>
+          </div>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div>
 
-    <button type="submit">Confirmar encomenda</button>
-  </form>
-</main>
 {% endblock %}
